@@ -2,8 +2,8 @@
 
 import { getWhatsAppUrl } from "@/lib/supabaseClient";
 
-export default function WhatsAppButton() {
-  const whatsappUrl = getWhatsAppUrl();
+export default function WhatsAppButton({ message }: { message?: string } = {}) {
+  const whatsappUrl = getWhatsAppUrl(message);
 
   return (
     <a
