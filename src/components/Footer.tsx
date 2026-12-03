@@ -7,7 +7,7 @@ const navLinks = [
   { href: "#contato", label: "Contato" },
 ];
 
-export default function Footer() {
+export default function Footer({ description }: { description?: string } = {}) {
   const year = new Date().getFullYear();
 
   return (
@@ -19,8 +19,7 @@ export default function Footer() {
               {siteContent.psychologistName}
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Psicoterapia e avaliação neuropsicológica, com foco em crianças e
-              adolescentes e atendimento também a adultos.
+              {description ?? "Psicoterapia e avaliação neuropsicológica, com foco em crianças e adolescentes e atendimento também a adultos."}
             </p>
           </div>
 

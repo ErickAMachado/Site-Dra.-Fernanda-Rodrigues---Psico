@@ -52,3 +52,19 @@ body {
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-secondary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }
+
+.campaign-page section[id],
+.campaign-page main[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+.campaign-page :is(a, summary):focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.campaign-page) {
+    scroll-behavior: auto;
+  }
+}

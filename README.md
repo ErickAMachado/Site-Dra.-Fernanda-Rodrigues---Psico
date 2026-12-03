@@ -1,5 +1,19 @@
 # Site profissional — Psicóloga infantil e adolescente
 
+## Páginas para as campanhas
+
+- `/` continua sendo o site institucional, sem links para as páginas de campanha no menu.
+- `/psicoterapia-adulto`: psicoterapia para adultos, presencial em Hortolândia e online.
+- `/psicoterapia-infantil`: atendimento infantil presencial em Hortolândia, com participação dos responsáveis.
+
+As duas páginas usam a mesma estrutura em `src/components/CampaignLanding.tsx`, com textos próprios em `src/lib/campaignContent.ts`. O nome da Fernanda no cabeçalho e o link na seção sobre levam de volta ao site institucional. Esses retornos recarregam a página para manter a medição de visualizações compatível com o Analytics existente.
+
+Os destinos não aparecem no menu principal, mas são páginas públicas acessíveis por URL; não há bloqueio de indexação. Os caminhos independem do domínio e podem ser mantidos quando o domínio próprio for configurado. As campanhas do Google Ads precisam ter seus destinos atualizados separadamente, após a publicação.
+
+Os botões reutilizam `NEXT_PUBLIC_WHATSAPP_NUMBER`, com mensagens iniciais diferentes para adulto e infantil, sem diagnóstico pré-preenchido. A avaliação neuropsicológica tem sua própria mensagem. Não há alteração na medição nem no consentimento de Analytics.
+
+Para testar localmente: configure `NEXT_PUBLIC_WHATSAPP_NUMBER` em `.env.local`, execute `npm ci`, `npm run build` e `npm start`. Confira as duas rotas e a página inicial no computador e no celular. A configuração de produção do WhatsApp é mantida no provedor de hospedagem.
+
 ## Google Analytics e privacidade
 
 - ID: `G-LDG98SWNGY`. A tag só carrega após autorização explícita no aviso de privacidade (Consent Mode básico). Apenas `analytics_storage` passa para `granted`; os três consentimentos publicitários continuam negados. Recusar não impede o uso do site.
